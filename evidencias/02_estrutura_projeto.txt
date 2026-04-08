@@ -1,0 +1,40 @@
+================================================================================
+  ESTRUTURA DO PROJETO - SERVICE HEALTH DASHBOARD
+  Data: 05/04/2026 14:24:51
+================================================================================
+
+--- Contagem de linhas de codigo ---
+  C:\__DEV__\__Projetos_2026\AnaliseRepositoriosGitHub\RepositoriosGitHub\service-health-dashboard\src\ServiceHealth.App\Components\Layout\MainLayout.razor : 37 linhas
+  C:\__DEV__\__Projetos_2026\AnaliseRepositoriosGitHub\RepositoriosGitHub\service-health-dashboard\src\ServiceHealth.App\Components\Layout\MainLayout.razor.css : 26 linhas
+  C:\__DEV__\__Projetos_2026\AnaliseRepositoriosGitHub\RepositoriosGitHub\service-health-dashboard\src\ServiceHealth.App\Components\Layout\ReconnectModal.razor : 30 linhas
+  C:\__DEV__\__Projetos_2026\AnaliseRepositoriosGitHub\RepositoriosGitHub\service-health-dashboard\src\ServiceHealth.App\Components\Layout\ReconnectModal.razor.css : 133 linhas
+  C:\__DEV__\__Projetos_2026\AnaliseRepositoriosGitHub\RepositoriosGitHub\service-health-dashboard\src\ServiceHealth.App\Components\Pages\Error.razor : 29 linhas
+  C:\__DEV__\__Projetos_2026\AnaliseRepositoriosGitHub\RepositoriosGitHub\service-health-dashboard\src\ServiceHealth.App\Components\Pages\Home.razor : 207 linhas
+  C:\__DEV__\__Projetos_2026\AnaliseRepositoriosGitHub\RepositoriosGitHub\service-health-dashboard\src\ServiceHealth.App\Components\_Imports.razor : 11 linhas
+  C:\__DEV__\__Projetos_2026\AnaliseRepositoriosGitHub\RepositoriosGitHub\service-health-dashboard\src\ServiceHealth.App\Components\App.razor : 21 linhas
+  C:\__DEV__\__Projetos_2026\AnaliseRepositoriosGitHub\RepositoriosGitHub\service-health-dashboard\src\ServiceHealth.App\Components\Routes.razor : 6 linhas
+  C:\__DEV__\__Projetos_2026\AnaliseRepositoriosGitHub\RepositoriosGitHub\service-health-dashboard\src\ServiceHealth.App\Data\HealthDbContext.cs : 156 linhas
+  C:\__DEV__\__Projetos_2026\AnaliseRepositoriosGitHub\RepositoriosGitHub\service-health-dashboard\src\ServiceHealth.App\Hubs\HealthHub.cs : 50 linhas
+  C:\__DEV__\__Projetos_2026\AnaliseRepositoriosGitHub\RepositoriosGitHub\service-health-dashboard\src\ServiceHealth.App\Models\ApiMonitorada.cs : 26 linhas
+  C:\__DEV__\__Projetos_2026\AnaliseRepositoriosGitHub\RepositoriosGitHub\service-health-dashboard\src\ServiceHealth.App\Models\ApiStatusDto.cs : 33 linhas
+  C:\__DEV__\__Projetos_2026\AnaliseRepositoriosGitHub\RepositoriosGitHub\service-health-dashboard\src\ServiceHealth.App\Models\VerificacaoResultado.cs : 20 linhas
+  C:\__DEV__\__Projetos_2026\AnaliseRepositoriosGitHub\RepositoriosGitHub\service-health-dashboard\src\ServiceHealth.App\Services\HealthCheckService.cs : 176 linhas
+  C:\__DEV__\__Projetos_2026\AnaliseRepositoriosGitHub\RepositoriosGitHub\service-health-dashboard\src\ServiceHealth.App\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css : 3892 linhas
+  C:\__DEV__\__Projetos_2026\AnaliseRepositoriosGitHub\RepositoriosGitHub\service-health-dashboard\src\ServiceHealth.App\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css : 6 linhas
+  C:\__DEV__\__Projetos_2026\AnaliseRepositoriosGitHub\RepositoriosGitHub\service-health-dashboard\src\ServiceHealth.App\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.css : 3892 linhas
+  C:\__DEV__\__Projetos_2026\AnaliseRepositoriosGitHub\RepositoriosGitHub\service-health-dashboard\src\ServiceHealth.App\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.min.css : 6 linhas
+  C:\__DEV__\__Projetos_2026\AnaliseRepositoriosGitHub\RepositoriosGitHub\service-health-dashboard\src\ServiceHealth.App\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.css : 532 linhas
+  C:\__DEV__\__Projetos_2026\AnaliseRepositoriosGitHub\RepositoriosGitHub\service-health-dashboard\src\ServiceHealth.App\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.min.css : 6 linhas
+  C:\__DEV__\__Projetos_2026\AnaliseRepositoriosGitHub\RepositoriosGitHub\service-health-dashboard\src\ServiceHealth.App\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.css : 530 linhas
+  C:\__DEV__\__Projetos_2026\AnaliseRepositoriosGitHub\RepositoriosGitHub\service-health-dashboard\src\ServiceHealth.App\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.min.css : 6 linhas
+  C:\__DEV__\__Projetos_2026\AnaliseRepositoriosGitHub\RepositoriosGitHub\service-health-dashboard\src\ServiceHealth.App\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.css : 4899 linhas
+  C:\__DEV__\__Projetos_2026\AnaliseRepositoriosGitHub\RepositoriosGitHub\service-health-dashboard\src\ServiceHealth.App\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.min.css : 6 linhas
+  C:\__DEV__\__Projetos_2026\AnaliseRepositoriosGitHub\RepositoriosGitHub\service-health-dashboard\src\ServiceHealth.App\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.css : 4893 linhas
+  C:\__DEV__\__Projetos_2026\AnaliseRepositoriosGitHub\RepositoriosGitHub\service-health-dashboard\src\ServiceHealth.App\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.min.css : 6 linhas
+  C:\__DEV__\__Projetos_2026\AnaliseRepositoriosGitHub\RepositoriosGitHub\service-health-dashboard\src\ServiceHealth.App\wwwroot\lib\bootstrap\dist\css\bootstrap.css : 11160 linhas
+  C:\__DEV__\__Projetos_2026\AnaliseRepositoriosGitHub\RepositoriosGitHub\service-health-dashboard\src\ServiceHealth.App\wwwroot\lib\bootstrap\dist\css\bootstrap.min.css : 6 linhas
+  C:\__DEV__\__Projetos_2026\AnaliseRepositoriosGitHub\RepositoriosGitHub\service-health-dashboard\src\ServiceHealth.App\wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.css : 11144 linhas
+  C:\__DEV__\__Projetos_2026\AnaliseRepositoriosGitHub\RepositoriosGitHub\service-health-dashboard\src\ServiceHealth.App\wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.min.css : 6 linhas
+  C:\__DEV__\__Projetos_2026\AnaliseRepositoriosGitHub\RepositoriosGitHub\service-health-dashboard\src\ServiceHealth.App\wwwroot\app.css : 124 linhas
+  C:\__DEV__\__Projetos_2026\AnaliseRepositoriosGitHub\RepositoriosGitHub\service-health-dashboard\src\ServiceHealth.App\Program.cs : 44 linhas
+  TOTAL: 42119 linhas de codigo

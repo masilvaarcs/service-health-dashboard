@@ -1,0 +1,82 @@
+@page "/about"
+
+<PageTitle>BrApiMonitor — Sobre o Projeto</PageTitle>
+
+<div class="container py-5" style="max-width: 860px;">
+
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold">🩺 BrApiMonitor</h1>
+        <p class="lead text-muted">Monitor de saúde de APIs em tempo real com SignalR</p>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-6">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">💡 O que é o BrApiMonitor?</h5>
+                    <p class="card-text text-muted">
+                        Plataforma de monitoramento de APIs e serviços externos com atualização
+                        em tempo real via SignalR. Permite acompanhar o status (UP/DOWN/DEGRADED)
+                        de múltiplos endpoints com histórico de disponibilidade e latência.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">🎯 Funcionalidades</h5>
+                    <ul class="text-muted mb-0">
+                        <li>Dashboard com status em tempo real</li>
+                        <li>Push via SignalR (sem polling manual)</li>
+                        <li>Histórico de checks com latência (ms)</li>
+                        <li>Indicadores UP / DOWN / DEGRADED</li>
+                        <li>APIs monitoradas via BrasilAPI</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">🛠️ Stack Técnica</h5>
+                    <ul class="text-muted mb-0">
+                        <li><strong>Framework:</strong> Blazor Server .NET 10</li>
+                        <li><strong>Real-Time:</strong> SignalR (ASP.NET Core)</li>
+                        <li><strong>Banco:</strong> SQLite + Entity Framework Core</li>
+                        <li><strong>Health Checks:</strong> IHttpClientFactory + BackgroundService</li>
+                        <li><strong>UI:</strong> Bootstrap 5.3</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">📡 APIs Monitoradas (demo)</h5>
+                    <ul class="text-muted mb-0 small">
+                        <li>BrasilAPI — CEP v2</li>
+                        <li>BrasilAPI — Feriados 2026</li>
+                        <li>BrasilAPI — CNPJ</li>
+                        <li>BrasilAPI — DDD</li>
+                        <li>BrasilAPI — Bancos</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center border-top pt-4">
+        <p class="text-muted mb-1">Desenvolvido por <strong>Marcos Silva</strong></p>
+        <a href="https://github.com/masilvaarcs/service-health-dashboard" target="_blank" class="btn btn-outline-dark btn-sm me-2">
+            GitHub
+        </a>
+        <a href="https://www.linkedin.com/in/marcosprogramador/" target="_blank" class="btn btn-outline-primary btn-sm me-2">
+            LinkedIn
+        </a>
+        <a href="/" class="btn btn-outline-secondary btn-sm">
+            ← Voltar ao Dashboard
+        </a>
+    </div>
+
+</div>

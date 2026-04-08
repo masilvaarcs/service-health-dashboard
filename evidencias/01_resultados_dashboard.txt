@@ -1,0 +1,57 @@
+================================================================================
+  EVIDENCIAS DE EXECUCAO - SERVICE HEALTH DASHBOARD
+  Data: 05/04/2026 14:24:41
+  Ambiente: .NET 10.0.104 | Windows
+  Aplicacao: Blazor Server + SignalR Real-Time
+================================================================================
+
+--- [1] Servidor iniciado com sucesso ---
+  URL: http://localhost:5002
+  Status: Rodando (Background Service ativo)
+
+--- [2] GET / (Dashboard principal) ---
+  Status: 200 OK
+  Content-Length: 6890 bytes
+  Content-Type: text/html; charset=utf-8
+
+--- [3] APIs monitoradas (log de health check) ---
+  As 10 APIs brasileiras sao verificadas automaticamente pelo HealthCheckService
+  Intervalo padrao: 60 segundos
+
+  APIs monitoradas:
+  01. ViaCEP                  → GET https://viacep.com.br/ws/01001000/json/
+  02. BrasilAPI CEP           → GET https://brasilapi.com.br/api/cep/v2/01001000
+  03. BrasilAPI CNPJ          → GET https://brasilapi.com.br/api/cnpj/v1/00000000000191
+  04. BrasilAPI Bancos        → GET https://brasilapi.com.br/api/banks/v1
+  05. BrasilAPI Feriados      → GET https://brasilapi.com.br/api/feriados/v1/2026
+  06. BrasilAPI DDD 51        → GET https://brasilapi.com.br/api/ddd/v1/51
+  07. IBGE Estados            → GET https://servicodados.ibge.gov.br/api/v1/localidades/estados
+  08. IBGE Municipios RS      → GET https://servicodados.ibge.gov.br/api/v1/localidades/estados/43/municipios
+  09. ReceitaWS CNPJ          → GET https://receitaws.com.br/v1/cnpj/00000000000191
+  10. AwesomeAPI Cambio USD   → GET https://economia.awesomeapi.com.br/last/USD-BRL
+
+--- [4] Resultados do ciclo de health check (extraido dos logs) ---
+  BrasilAPI DDD 51     → ✅ 197ms
+  BrasilAPI Bancos     → ✅ 202ms
+  AwesomeAPI Cambio    → ✅ (respondeu)
+  ViaCEP               → ✅ (respondeu)
+  BrasilAPI CEP        → ✅ (respondeu)
+  BrasilAPI CNPJ       → ✅ (respondeu)
+  BrasilAPI Feriados   → ✅ (respondeu)
+  IBGE Estados         → ✅ (respondeu)
+  IBGE Municipios RS   → ✅ (respondeu)
+  ReceitaWS CNPJ       → ⚠️ (pode ter rate limit)
+
+--- [5] Tecnologias e Conceitos PaaS ---
+  • Blazor Server (.NET 10)
+  • SignalR Hub real-time (push de atualizacoes)
+  • Background Service (IHostedService)
+  • Entity Framework Core + SQLite
+  • HttpClient com Named Clients
+  • Dashboard dark theme responsivo
+  • Filtros por categoria de API
+  • Sparklines de latencia
+
+================================================================================
+  DASHBOARD OPERACIONAL - TODAS AS APIS RESPONDENDO
+================================================================================

@@ -1,0 +1,229 @@
+﻿@page "/"
+@rendermode InteractiveServer
+@using Microsoft.AspNetCore.SignalR.Client
+@using ServiceHealth.App.Models
+@implements IAsyncDisposable
+
+<PageTitle>Dashboard — Service Health</PageTitle>
+
+@if (_apis is null)
+{
+    <div class="text-center py-5">
+        <div class="spinner-border text-info" role="status">
+            <span class="visually-hidden">Carregando...</span>
+        </div>
+        <p class="mt-3 text-muted">Conectando ao monitor de saúde...</p>
+    </div>
+}
+else
+{
+    <!-- Resumo Geral -->
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+            <div class="card summary-card border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <div class="fs-2 fw-bold text-white">@_apis.Count</div>
+                    <small class="text-white-50">APIs Monitoradas</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card summary-card border-0 shadow-sm bg-card-online">
+                <div class="card-body text-center">
+                    <div class="fs-2 fw-bold text-success">@_apis.Count(a => a.Status == "online")</div>
+                    <small class="text-white-50">Online</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card summary-card border-0 shadow-sm bg-card-degraded">
+                <div class="card-body text-center">
+                    <div class="fs-2 fw-bold text-warning">@_apis.Count(a => a.Status == "degradado")</div>
+                    <small class="text-white-50">Degradado</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card summary-card border-0 shadow-sm bg-card-offline">
+                <div class="card-body text-center">
+                    <div class="fs-2 fw-bold text-danger">@_apis.Count(a => a.Status == "offline" || a.Status == "desconhecido")</div>
+                    <small class="text-white-50">Offline</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filtro por Categoria -->
+    <div class="d-flex flex-wrap gap-2 mb-4">
+        <button class="btn btn-sm @(_filtroCategoria == null ? "btn-info" : "btn-outline-info")"
+                @onclick="() => _filtroCategoria = null">
+            Todas
+        </button>
+        @foreach (var cat in _apis.Select(a => a.Categoria).Distinct().OrderBy(c => c))
+        {
+            var categoria = cat;
+            <button class="btn btn-sm @(_filtroCategoria == categoria ? "btn-info" : "btn-outline-info")"
+                    @onclick="() => _filtroCategoria = categoria">
+                @categoria (@_apis.Count(a => a.Categoria == categoria))
+            </button>
+        }
+    </div>
+
+    <!-- Cards de API -->
+    <div class="row g-3">
+        @foreach (var api in ApisFiltradas)
+        {
+            <div class="col-12 col-md-6 col-xl-4">
+                <div class="card api-card border-0 shadow-sm h-100 @StatusBorderClass(api.Status)">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="fs-4">@api.Icone</span>
+                                <div>
+                                    <h6 class="mb-0 fw-bold text-white">@api.Nome</h6>
+                                    <span class="badge bg-secondary bg-opacity-50 small">@api.Categoria</span>
+                                </div>
+                            </div>
+                            <span class="badge rounded-pill @StatusBadgeClass(api.Status)">
+                                @StatusLabel(api.Status)
+                            </span>
+                        </div>
+
+                        <p class="small text-white-50 mb-2">@api.Descricao</p>
+
+                        <div class="row g-2 mb-2">
+                            <div class="col-4 text-center">
+                                <div class="metric-box">
+                                    <div class="fw-bold @LatenciaColorClass(api.UltimaLatenciaMs)">@api.UltimaLatenciaMs ms</div>
+                                    <small class="text-white-50">Latência</small>
+                                </div>
+                            </div>
+                            <div class="col-4 text-center">
+                                <div class="metric-box">
+                                    <div class="fw-bold @UptimeColorClass(api.Uptime24h)">@api.Uptime24h%</div>
+                                    <small class="text-white-50">Uptime 24h</small>
+                                </div>
+                            </div>
+                            <div class="col-4 text-center">
+                                <div class="metric-box">
+                                    <div class="fw-bold text-info">@Math.Round(api.LatenciaMedia24h) ms</div>
+                                    <small class="text-white-50">Média 24h</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sparkline simples com barras CSS -->
+                        @if (api.Sparkline.Count > 0)
+                        {
+                            <div class="sparkline-container d-flex align-items-end gap-1 mt-2">
+                                @{ var maxLatencia = api.Sparkline.Max(s => s.LatenciaMs); }
+                                @if (maxLatencia <= 0) { maxLatencia = 1; }
+                                @foreach (var ponto in api.Sparkline)
+                                {
+                                    var altura = Math.Max(3, (int)(ponto.LatenciaMs * 30.0 / maxLatencia));
+                                    <div class="sparkline-bar @(ponto.Online ? "bg-success" : "bg-danger")"
+                                         style="height: @(altura)px;" title="@ponto.LatenciaMs ms">
+                                    </div>
+                                }
+                            </div>
+                        }
+
+                        <div class="text-end mt-2">
+                            <small class="text-white-50">
+                                @if (api.UltimaVerificacao > DateTime.MinValue)
+                                {
+                                    @($"Última verificação: {api.UltimaVerificacao:HH:mm:ss}")
+                                }
+                                else
+                                {
+                                    @("Aguardando primeira verificação...")
+                                }
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    @if (!ApisFiltradas.Any())
+    {
+        <div class="text-center py-5 text-muted">
+            <span class="fs-1">🔍</span>
+            <p>Nenhuma API encontrada nesta categoria.</p>
+        </div>
+    }
+}
+
+@code {
+    private HubConnection? _hubConnection;
+    private List<ApiStatusDto>? _apis;
+    private string? _filtroCategoria;
+
+    private IEnumerable<ApiStatusDto> ApisFiltradas =>
+        _apis?.Where(a => _filtroCategoria == null || a.Categoria == _filtroCategoria) ?? [];
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+
+        _hubConnection = new HubConnectionBuilder()
+            .WithUrl(Navigation.ToAbsoluteUri("/health-hub"))
+            .WithAutomaticReconnect()
+            .Build();
+
+        _hubConnection.On<List<ApiStatusDto>>("AtualizarDashboard", (lista) =>
+        {
+            _apis = lista;
+            InvokeAsync(StateHasChanged);
+        });
+
+        await _hubConnection.StartAsync();
+    }
+
+    [Inject] private NavigationManager Navigation { get; set; } = default!;
+
+    private static string StatusBadgeClass(string status) => status switch
+    {
+        "online" => "bg-success",
+        "degradado" => "bg-warning text-dark",
+        "offline" => "bg-danger",
+        _ => "bg-secondary"
+    };
+
+    private static string StatusBorderClass(string status) => status switch
+    {
+        "online" => "border-start border-success border-3",
+        "degradado" => "border-start border-warning border-3",
+        "offline" => "border-start border-danger border-3",
+        _ => "border-start border-secondary border-3"
+    };
+
+    private static string StatusLabel(string status) => status switch
+    {
+        "online" => "● Online",
+        "degradado" => "⚠ Degradado",
+        "offline" => "✕ Offline",
+        _ => "? Desconhecido"
+    };
+
+    private static string LatenciaColorClass(long ms) => ms switch
+    {
+        <= 300 => "text-success",
+        <= 1000 => "text-warning",
+        _ => "text-danger"
+    };
+
+    private static string UptimeColorClass(double pct) => pct switch
+    {
+        >= 99 => "text-success",
+        >= 90 => "text-warning",
+        _ => "text-danger"
+    };
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_hubConnection is not null)
+            await _hubConnection.DisposeAsync();
+    }
+}

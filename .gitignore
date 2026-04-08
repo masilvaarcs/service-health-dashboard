@@ -1,0 +1,18 @@
+## Ignorar arquivos de build e IDE
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.sln.docstates
+
+## Ignorar banco SQLite
+*.db
+*.db-shm
+*.db-wal
+
+## Ignorar publicação
+publish/
+
+## Ignorar segredos de desenvolvimento
+appsettings.*.local.json

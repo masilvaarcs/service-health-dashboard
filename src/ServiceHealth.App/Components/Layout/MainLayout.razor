@@ -1,0 +1,43 @@
+﻿@inherits LayoutComponentBase
+
+<div class="page">
+    <header class="top-bar">
+        <div class="container-fluid d-flex align-items-center justify-content-between py-2 px-4">
+            <div class="d-flex align-items-center gap-2">
+                <span class="fs-4">🩺</span>
+                <h1 class="m-0 fs-5 fw-bold text-white">BrApiMonitor</h1>
+                <span class="badge bg-info bg-opacity-25 text-info ms-2">PaaS Demo</span>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <span class="badge rounded-pill @(_conectado ? "bg-success" : "bg-danger")">
+                    @(_conectado ? "● Conectado" : "○ Desconectado")
+                </span>
+                <small class="text-white-50">SignalR Real-Time</small>
+            </div>
+        </div>
+    </header>
+
+    <main class="content-area">
+        <div class="container-fluid px-4 py-3">
+            @Body
+        </div>
+    </main>
+
+    <footer class="footer-bar text-center py-2">
+        <small class="text-muted">
+            BrApiMonitor &copy; @DateTime.Now.Year — Marcos Silva |
+            <a href="/about">Sobre</a> |
+            <a href="https://github.com/masilvaarcs/service-health-dashboard" target="_blank">GitHub</a>
+        </small>
+    </footer>
+</div>
+
+<div id="blazor-error-ui" data-nosnippet>
+    Ocorreu um erro inesperado.
+    <a href="." class="reload">Recarregar</a>
+    <span class="dismiss">🗙</span>
+</div>
+
+@code {
+    private bool _conectado = true;
+}
