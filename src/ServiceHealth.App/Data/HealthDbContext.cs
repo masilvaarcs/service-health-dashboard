@@ -131,11 +131,11 @@ public class HealthDbContext : DbContext
             new ApiMonitorada
             {
                 Id = 8,
-                Nome = "BrasilAPI Feriados 2025",
-                Url = "https://brasilapi.com.br/api/feriados/v1/2025",
+                Nome = $"BrasilAPI Feriados {DateTime.Now.Year}",
+                Url = $"https://brasilapi.com.br/api/feriados/v1/{DateTime.Now.Year}",
                 Metodo = "GET",
                 Categoria = "Feriados",
-                Descricao = "Feriados nacionais brasileiros de 2025.",
+                Descricao = $"Feriados nacionais brasileiros de {DateTime.Now.Year}.",
                 Icone = "📅",
                 IntervaloSegundos = 300
             },

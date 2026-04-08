@@ -64,4 +64,5 @@ if (-not (Test-Path $mainScript)) {
         @{ Title = "Sparkline puro em Bootstrap";              Desc = "Mini gráfico de barras construído com divs estilizados — sem dependência de charting library externa." }
     ) `
     -ClosingQuote "Monitorar é prevenir. Cada latência captada em tempo real é um problema resolvido antes de virar incidente." `
+    -PortfolioSlug "BrApiMonitor" `
     -UpdateReadme $true

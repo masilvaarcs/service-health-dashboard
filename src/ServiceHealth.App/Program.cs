@@ -31,11 +31,22 @@ builder.Services.AddSignalR();
 
 var app = builder.Build();
 
-// Criar/migrar banco automaticamente
+// Criar/migrar banco automaticamente e atualizar ano dos feriados
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<HealthDbContext>();
     db.Database.EnsureCreated();
+
+    // Garante que a URL dos feriados sempre aponta para o ano atual
+    var anoAtual = DateTime.Now.Year;
+    var feriados = db.ApisMonitoradas.FirstOrDefault(a => a.Id == 8);
+    if (feriados != null && !feriados.Url.Contains(anoAtual.ToString()))
+    {
+        feriados.Nome = $"BrasilAPI Feriados {anoAtual}";
+        feriados.Url = $"https://brasilapi.com.br/api/feriados/v1/{anoAtual}";
+        feriados.Descricao = $"Feriados nacionais brasileiros de {anoAtual}.";
+        db.SaveChanges();
+    }
 }
 
 if (!app.Environment.IsDevelopment())
